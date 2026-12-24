@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛孩小日子｜給牠一個溫暖的家</title>
+<style>
+:root{--cream:#fffaf0;--paper:#fffdf8;--peach:#f6c9ad;--coral:#df896f;--brown:#5b463b;--muted:#89786d;--sage:#a9b99a;--line:#eee3d8;--shadow:0 12px 30px #775b4212}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--brown);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#fffaf0ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:9px}.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-size:22px}.navlinks{display:flex;gap:24px;font-size:.94rem;font-weight:700}.navlinks a:hover{color:var(--coral)}.menu{display:none;border:0;background:none;font-size:1.5rem}
+.hero{padding:62px 0 54px;background:linear-gradient(115deg,#fff2e6,#fffaf0 55%,#edf2e8)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}.eyebrow{color:#b8755e;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.22;margin:12px 0 18px;letter-spacing:1px}.hero h1 em{font-style:normal;color:var(--coral)}.hero p{color:var(--muted);max-width:520px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{transform:translateY(-2px)}.primary{background:var(--coral);color:white;box-shadow:0 7px 18px #df896f44}.secondary{background:white;border:1px solid var(--line)}.hero-photo{position:relative}.hero-photo img{width:100%;height:360px;object-fit:cover;border-radius:48% 48% 22px 22px;box-shadow:var(--shadow)}.sticker{position:absolute;bottom:18px;left:-18px;background:#fff;border-radius:18px;padding:12px 17px;box-shadow:var(--shadow);font-weight:800;transform:rotate(-4deg)}
+section{padding:66px 0}.section-head{text-align:center;margin-bottom:30px}.section-head .eyebrow{font-size:.85rem}.section-head h2{font-size:2rem;margin:5px 0}.section-head p{color:var(--muted);margin:0}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0}.chip{border:1px solid var(--line);background:white;color:var(--brown);padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}.chip.active,.chip:hover{background:var(--brown);color:white;border-color:var(--brown)}.searchbar{max-width:520px;margin:0 auto 28px;position:relative}.searchbar input{width:100%;padding:13px 18px 13px 46px;border:1px solid var(--line);border-radius:999px;background:white;outline:none}.searchbar input:focus{border-color:var(--coral);box-shadow:0 0 0 3px #df896f20}.search-icon{position:absolute;left:17px;top:10px;font-size:20px}
+.pet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.pet-card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}.pet-card:hover{transform:translateY(-5px)}.pet-card img{width:100%;height:190px;object-fit:cover;background:#f4e9dc}.pet-info{padding:15px}.pet-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.pet-name{font-size:1.2rem;font-weight:900}.tag{background:#f9eee5;color:#a96751;padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}.pet-meta{font-size:.88rem;color:var(--muted);margin:6px 0}.pet-desc{font-size:.9rem;min-height:48px;margin:8px 0 13px}.pet-info .btn{width:100%;padding:9px}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.soft{background:#f5f0e7}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}.feature .emoji{font-size:2rem}.feature h3{margin:8px 0}.feature p{color:var(--muted);margin:0;font-size:.94rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}.step{background:white;border:1px solid var(--line);padding:20px;border-radius:18px}.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:35px;height:35px;background:#f8e3d5;color:#a96751;border-radius:50%;font-weight:900}.step h3{margin:12px 0 5px}.step p{margin:0;color:var(--muted);font-size:.9rem}
+.volunteer{background:linear-gradient(120deg,#eaf0e4,#fff4e9);border-radius:28px;padding:38px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.volunteer h2{margin:0 0 8px}.volunteer p{margin:0;color:var(--muted)}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:flex-start}.check input{accent-color:var(--coral);margin-top:6px;transform:scale(1.15)}.checklist-note{color:var(--muted);font-size:.9rem;margin-top:16px}
+footer{background:#59483e;color:#fff7ed;padding:35px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer-grid p{margin:5px 0;color:#e5d7ca;font-size:.9rem}.footer-title{font-size:1.2rem;font-weight:900}
+.modal-backdrop{position:fixed;inset:0;background:#2e241f99;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal-backdrop.show{display:flex}.modal{background:var(--paper);width:min(480px,100%);border-radius:24px;padding:26px;position:relative;box-shadow:0 20px 60px #0003}.modal-close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:1.6rem;cursor:pointer}.modal h2{margin:0 30px 8px 0}.modal p{color:var(--muted)}.contact-box{background:#f8efe7;padding:15px;border-radius:14px;margin:15px 0}.contact-box div{margin:5px 0}.notice{font-size:.8rem;color:#9a7b68}
+@media(max-width:900px){.pet-grid{grid-template-columns:repeat(3,1fr)}.hero-grid{gap:22px}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:18px 5%;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.hero{padding:42px 0}.hero-grid{grid-template-columns:1fr}.hero-photo img{height:260px}.sticker{left:5px}.pet-grid{grid-template-columns:repeat(2,1fr);gap:12px}.pet-card img{height:145px}.pet-info{padding:11px}.pet-desc{font-size:.83rem}.feature-grid{grid-template-columns:1fr}.volunteer{grid-template-columns:1fr;padding:26px}.checklist{grid-template-columns:1fr}section{padding:48px 0}}
+@media(max-width:390px){.pet-grid{grid-template-columns:1fr 1fr}.pet-card img{height:125px}.pet-name{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">🐾</span>毛孩小日子</a>
+<nav class="navlinks" id="navlinks"><a href="#pets">尋找毛孩</a><a href="#process">認養流程</a><a href="#prepare">認養前準備</a><a href="#volunteer">志工招募</a><a href="#contact">聯絡我們</a></nav>
+<button class="menu" id="menuBtn" aria-label="開啟選單">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow">A HOME FULL OF LOVE · 讓愛有個家</div><h1>每個毛孩，<br>都值得一個<em>溫暖的家。</em></h1>
+<p>在這裡，認識正在等待家的狗狗和貓咪。也許下一個和你一起生活的小夥伴，就在這裡等著相遇。</p>
+<div class="hero-actions"><a class="btn primary" href="#pets">看看待認養的毛孩　♡</a><a class="btn secondary" href="#process">了解認養流程</a></div></div>
+<div class="hero-photo"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=85" alt="草地上的可愛狗狗"><div class="sticker">🐶🐱　陪伴，是最好的禮物</div></div>
+</div></section>
+
+<section id="pets"><div class="wrap">
+<div class="section-head"><div class="eyebrow">MEET YOUR NEW FAMILY</div><h2>正在尋找家的毛孩</h2><p>每一位小夥伴都有自己的故事，等你來認識。</p></div>
+<div class="searchbar"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜尋名字或品種，例如：奶茶、米克斯…"></div>
+<div class="filters"><button class="chip active" data-filter="全部">全部毛孩</button><button class="chip" data-filter="狗">🐶 狗狗</button><button class="chip" data-filter="貓">🐱 貓咪</button></div>
+<div class="pet-grid" id="petGrid"></div>
+</div></section>
+
+<section class="soft" id="process"><div class="wrap"><div class="section-head"><div class="eyebrow">ADOPTION PROCESS</div><h2>認養流程</h2><p>多一點了解與準備，讓相遇成為長久的陪伴。</p></div>
+<div class="steps">
+<div class="step"><h3>瀏覽與認識</h3><p>先看看毛孩的個性、年齡與生活需求，選擇適合自己的夥伴。</p></div>
+<div class="step"><h3>聯絡與訪談</h3><p>點選「我想認養」聯絡我們，分享家庭環境、生活作息與照顧經驗。</p></div>
+<div class="step"><h3>互動與評估</h3><p>安排見面互動，確認家人共識、居住條件與照顧能力。</p></div>
+<div class="step"><h3>迎接新家人</h3><p>完成認養約定與後續追蹤，準備好用品，陪伴毛孩適應新生活。</p></div>
+</div></div></section>
+
+<section id="prepare"><div class="wrap"><div class="section-head"><div class="eyebrow">BEFORE YOU ADOPT</div><h2>認養前準備</h2><p>認養是一份長期承諾，請先確認自己已經準備好了。</p></div>
+<div class="checklist">
+<label class="check"><input type="checkbox"> <span><b>全家都有共識</b><br><small>所有同住家人都願意接納毛孩。</small></span></label>
+<label class="check"><input type="checkbox"> <span><b>居住環境合適</b><br><small>確認租屋規定、空間與安全防護。</small></span></label>
+<label class="check"><input type="checkbox"> <span><b>有穩定照顧時間</b><br><small>能安排陪伴、散步、清潔與互動。</small></span></label>
+<label class="check"><input type="checkbox"> <span><b>能負擔長期費用</b><br><small>包含飼料、用品、醫療與預防照護。</small></span></label>
+<label class="check"><input type="checkbox"> <span><b>願意做好健康照護</b><br><small>定期健康檢查，生病時尋求獸醫協助。</small></span></label>
+<label class="check"><input type="checkbox"> <span><b>願意陪伴牠的一生</b><br><small>不因搬家、旅行或生活變化輕易放棄。</small></span></label>
+</div><p class="checklist-note">小提醒：勾選清單只是自我檢視，實際認養仍需依照送養單位的評估與規定進行。</p>
+</div></section>
+
+<section class="soft" id="volunteer"><div class="wrap"><div class="volunteer"><div><div class="eyebrow">JOIN OUR TEAM</div><h2>把你的溫柔，分享給毛孩 ♡</h2><p>喜歡動物、願意付出時間嗎？歡迎加入志工行列，協助陪伴、環境整理、活動支援與送養宣傳。沒有經驗也沒關係，願意學習就是很好的開始！</p></div><button class="btn primary" onclick="openVolunteer()">我想成為志工</button></div></div></section>
+</main>
+<footer id="contact"><div class="wrap footer-grid"><div><div class="footer-title">🐾 毛孩小日子</div><p>讓每一次相遇，都成為幸福的開始。</p></div><div><b>聯絡資訊（示範資料）</b><p>電話：04-0000-0000</p><p>信箱：hello@example.com</p><p>地址：台中市（請替換為實際聯絡地址）</p><p class="notice">本網站為課堂作品示範頁，聯絡資訊非真實送養單位資料。</p></div></div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="modal-close" onclick="closeModal()" aria-label="關閉">×</button><div id="modalContent"></div></div></div>
+<script>
+const pets = [
+{n:"奶茶",t:"狗",b:"米克斯",a:"約 3 個月",s:"女生",p:"親人、活潑、喜歡玩玩具",h:"精神食慾良好，健康狀況以送養單位檢查為準",img:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=80"},
+{n:"布丁",t:"狗",b:"黃金獵犬",a:"約 1 歲",s:"男生",p:"溫和親人，喜歡散步",h:"目前觀察狀況穩定，仍需定期健康檢查",img:"https://images.unsplash.com/photo-1633722715463-d30f4f325e24?auto=format&fit=crop&w=700&q=80"},
+{n:"豆豆",t:"狗",b:"米克斯",a:"約 5 個月",s:"男生",p:"好奇心強，喜歡探索",h:"健康資訊請於認養前向照護人員確認",img:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80"},
+{n:"麻糬",t:"狗",b:"柴犬混種",a:"約 2 歲",s:"女生",p:"安靜慢熟，熟悉後很撒嬌",h:"健康狀況需由獸醫檢查確認",img:"https://images.unsplash.com/photo-1561715276-a2d087060f1d?auto=format&fit=crop&w=700&q=80"},
+{n:"球球",t:"狗",b:"米克斯",a:"約 8 個月",s:"男生",p:"愛玩、親近人、學習力佳",h:"目前無特殊健康資訊，請洽照護人員",img:"https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=700&q=80"},
+{n:"小白",t:"狗",b:"白色米克斯",a:"約 1 歲",s:"女生",p:"溫柔、喜歡被陪伴",h:"健康狀況以最新醫療紀錄為準",img:"https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=700&q=80"},
+{n:"可樂",t:"狗",b:"米克斯",a:"約 4 個月",s:"男生",p:"活潑好動，喜歡和同伴玩",h:"需由獸醫確認疫苗及驅蟲紀錄",img:"https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=700&q=80"},
+{n:"年糕",t:"狗",b:"米克斯",a:"約 3 歲",s:"女生",p:"穩定親人，喜歡悠閒散步",h:"健康狀況請於認養前確認",img:"https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=700&q=80"},
+{n:"阿福",t:"狗",b:"米克斯",a:"約 6 個月",s:"男生",p:"熱情友善，喜歡互動",h:"健康資訊以實際檢查結果為準",img:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80"},
+{n:"樂樂",t:"狗",b:"米克斯",a:"約 2 歲",s:"女生",p:"乖巧、親人、適應力佳",h:"請洽照護人員了解完整健康紀錄",img:"https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=700&q=80"},
+{n:"奶油",t:"貓",b:"橘白米克斯",a:"約 4 個月",s:"女生",p:"好奇愛玩，喜歡逗貓棒",h:"健康狀況與疫苗紀錄請洽照護人員",img:"https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=80"},
+{n:"星星",t:"貓",b:"虎斑米克斯",a:"約 1 歲",s:"女生",p:"安靜慢熟，喜歡在旁陪伴",h:"健康資訊以獸醫檢查及紀錄為準",img:"https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=700&q=80"},
+{n:"烏龍",t:"貓",b:"黑貓米克斯",a:"約 8 個月",s:"男生",p:"親人撒嬌，喜歡紙箱",h:"請於認養前確認完整健康狀況",img:"https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=700&q=80"},
+{n:"小橘",t:"貓",b:"橘貓米克斯",a:"約 2 歲",s:"男生",p:"親人穩定，喜歡曬太陽",h:"健康狀況需由獸醫確認",img:"https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=80"},
+{n:"雪球",t:"貓",b:"白色米克斯",a:"約 5 個月",s:"女生",p:"溫柔害羞，熟悉後會撒嬌",h:"健康資訊請洽照護人員",img:"https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=700&q=80"},
+{n:"芝麻",t:"貓",b:"賓士貓米克斯",a:"約 1 歲",s:"男生",p:"活潑聰明，喜歡探索",h:"疫苗及健康紀錄需於認養前確認",img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80"},
+{n:"布朗",t:"貓",b:"棕色虎斑",a:"約 3 歲",s:"男生",p:"個性穩定，喜歡安靜環境",h:"健康狀況請以實際醫療紀錄為準",img:"https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=700&q=80"},
+{n:"米米",t:"貓",b:"三花米克斯",a:"約 6 個月",s:"女生",p:"好奇親人，喜歡玩小球",h:"請洽照護人員確認健康紀錄",img:"https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=700&q=80"},
+{n:"啵啵",t:"貓",b:"灰白米克斯",a:"約 2 歲",s:"女生",p:"溫和愛乾淨，喜歡窗邊",h:"健康資訊以獸醫檢查為準",img:"https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=700&q=80"},
+{n:"可可",t:"貓",b:"美短混種",a:"約 1 歲",s:"男生",p:"活潑親人，喜歡陪玩",h:"請於認養前確認疫苗、驅蟲與健康紀錄",img:"https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?auto=format&fit=crop&w=700&q=80"}
+];
+let currentFilter="全部";
+const grid=document.getElementById("petGrid");
+function renderPets(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const list=pets.filter(p=>(currentFilter==="全部"||p.t===currentFilter)&&(`${p.n} ${p.b} ${p.p}`.toLowerCase().includes(q)));
+ grid.innerHTML=list.length?list.map(p=>`<article class="pet-card"><img src="${p.img}" alt="${p.n}，${p.b}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=700&q=80'"><div class="pet-info"><div class="pet-top"><span class="pet-name">${p.n}</span><span class="tag">${p.t==="狗"?"🐶 狗狗":"🐱 貓咪"}</span></div><div class="pet-meta">${p.b}・${p.a}・${p.s}</div><div class="pet-desc">${p.p}</div><button class="btn secondary" onclick="openAdopt('${p.n}')">我想認養 ♡</button></div></article>`).join(""):'<div class="empty">找不到符合條件的毛孩，換個關鍵字試試看吧！</div>';
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentFilter=b.dataset.filter;renderPets()}));
+document.getElementById("searchInput").addEventListener("input",renderPets);
+function showModal(content){document.getElementById("modalContent").innerHTML=content;document.getElementById("modalBackdrop").classList.add("show")}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("show")}
+function openAdopt(name){showModal(`<h2 id="modalTitle">想認識 ${name} 嗎？♡</h2><p>謝謝你願意給毛孩一個機會！請先透過以下示範聯絡方式詢問，實際認養資訊請以送養單位公告為準。</p><div class="contact-box"><div>☎️ 電話：04-0000-0000</div><div>✉️ 信箱：hello@example.com</div><div>📍 地址：台中市（示範地址）</div></div><p class="notice">以上為課堂作品示範資料，並非真實認養機構聯絡方式。</p><button class="btn primary" onclick="closeModal()">我知道了</button>`)}
+function openVolunteer(){showModal(`<h2 id="modalTitle">志工招募 ♡</h2><p>歡迎喜歡動物、願意付出時間的你加入！志工可協助環境整理、陪伴互動、活動支援及送養宣傳。</p><div class="contact-box"><div>適合對象：願意學習、守時並尊重動物的人</div><div>服務方式：依活動需求安排</div><div>聯絡信箱：hello@example.com（示範）</div></div><p class="notice">此頁為課堂示範，實際招募資訊請以正式單位公告為準。</p><button class="btn primary" onclick="closeModal()">我知道了</button>`)}
+document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
+renderPets();
+</script>
+</body></html>
